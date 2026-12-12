@@ -1,28 +1,45 @@
 {
   "bounty_h": {
+    "Bonus_1": "2 Magic Strength",
+    "Bonus_2": "2% Spell Damage",
+    "Bonus_3": "1% Spell Crit Chance",
+    "Bonus_4": "2% Spell Crit Damage",
+    "Bonus_5": "1% Physical Crit Chance",
+    "Bonus_6": "2% Physical Crit Damage",
+    "Bonus_7": "Attack",
+    "Bonus_8": "Defense",
+    "Bonus_9": "Damage",
+    "Bonus_10": "Health",
+    "Bonus_11": "Speed",
+    "Bonus_12": "Spell Power",
+    "Bonus_13": "Passive Power",
+    "Bonus_14": "Aura Power",
+    "Bonus_15": "Air",
+    "Bonus_16": "Fire",
+    "Bonus_17": "Water",
+    "Bonus_18": "Earth",
+    "Reroll_Failed": "No different target was found. You kept your gold and may try again.",
+    "Week_End_Reminder": "{~Gold}A word from Janice{~}\n{~>femme.def:0}\n\nLeaving already, my dear hero? How curious... my ledger remembers something your purse seems to have forgotten.\n\n{~Chartreuse}@kills@{~} bounty kills still await payment. Tomorrow brings a new hunt, and old debts have a terrible habit of vanishing. Mine, conveniently.\n\n{~Gold}End the week without collecting your bounty?{~}",
 			"GEM_Visit": 						"Visit Bounty Hunter",
 			
 			"GEM_Info": 						"Every week, Janice the Clerk will ask you to defeat a particular monster. The more groups of that monster you defeat that week, the better the reward will be.",
 
 			"Janice_Info": 						"{~Chartreuse}JANICE THE CLERK{~}\n\nLeft-click to view this week's bounty. Right-click to view your bounty-hunter statistics.",
-												
-			"groups": 							"groups",
-			"group": 							"group",
-			
-			"unlikely": 						"unlikely",
-			"low": 								"low",
-			"medium": 							"medium",
-			"likely": 							"likely",
-			"very high": 						"very high",
-			"guaranteed": 						"guaranteed",
+
+
+
+
+
+
+
+
 			
 			"Week_Bounty": 						"Bounty: {~Chartreuse}@creature@{~}\nKilled this week: {~Chartreuse}@number@{~} @creature@. Gold per creature: {~r}@pay@{~}.\nFirst weekly hand-in: {~orange}@token@{~} tokens. Stored: {~orange}@balance@{~}.\nHunter rank: {~Gold}@rank@{~} ({~Chartreuse}@completed@{~} completed contracts)",
 																							
 			"Rewards_Info": 					"{~r}Bounty Rewards System:{~}\n\nEach bounty creature is worth a certain amount of gold. Return to Janice to hand in your kills; the gold is paid immediately. The first successful hand-in by each player per week can also award bounty tokens. Stored tokens are kept until you exchange them and belong to that player.\n\nWhen exchanging one token, choose a reward profile to influence which type of reward you receive. An active hero must be visiting the town.",
 												
 			"Rewards": 							"You have no active hero! Select one then come back!",
-												
-			"Rewards_Give1": 					"Gold: {~r}%Y3{~}\nResources: {~r}%Y4{~}\nMithril: {~r}%Y5{~}\nExperience: {~r}%Y6{~}\n\nAttack: {~r}%Y7{~}\nDefense: {~r}%Y8{~}\nSpell Power: {~r}%Y9{~}\nKnowledge: {~r}%Y10{~}\n\nSpecial reward:\n\n",
+
 
 			"Town_Screen_No_Tum": 				"{~r}This week's Bounties{~}\n\n%Z2 and %Z3\n\n\n{~>cprsmall.def:%Y4}     {~>cprsmall.def:%Y5}\n\n\nThe city will pay {{@pay@}} {~>SMALRES.def:6} for each creature you kill.\n\nTokens available from the first hand-in: {~orange}@token@{~}\nStored bounty tokens: {~orange}@balance@{~}",
 
@@ -44,7 +61,7 @@
 			"reward_message10": 				"{~r}Rare ACM Bounty Reward{~}\n\n%Z-10's commander gains:\n\n+{~orange}5% %Z5{~}",
 			"reward_message11": 				"{~r}Rare ACM Bounty Reward{~}\n\n%Z-10 gains:\n\n+{~orange}2 Magic Strength for %Z5 spells{~}",
 			"reward_message12": 				"{~r}Rare ACM Bounty Reward{~}\n\n%Z-10 gains:\n\n+{~orange}1% Luck Strike Chance{~}",
-			"reward_message13": 				"{~r}Rare ACM Bounty Reward{~}\n\n%Z-10 gains:\n\n+{~orange}10% Luck Strike Damage{~}",
+			"reward_message13": 				"{~r}Rare ACM Bounty Reward{~}\n\n%Z-10 gains:\n\n+{~orange}5% Luck Strike Damage{~}",
 
 			"Current_Bounty_Hint": 			"This week's bounty: {~r}@creature@{~}",
 			"Reward_Button_Hint": 			"Left-click to hand in defeated bounty creatures. Right-click for information about bounty rewards.",
@@ -84,7 +101,7 @@
   "Ranks_Legendary_Body": "{~White}Bounty gold: {~}{~Gold}+25%{~}\n{~White}Weekly bonus tokens: {~}{~orange}+2{~}\n{~White}Reroll price: {~}{~Chartreuse}free{~}\n{~White}Token calculation: {~}{~Cyan}reward value +5{~}",
   "Ranks_Rules": "Only the first successful hand-in each week counts as a contract and awards tokens.\nBonuses listed are totals for each rank, not cumulative. Gold bonus applies to the creature-based amount.\nMaster / Legendary: +5 reward value can raise the base token award when a threshold is reached.\nRerolls affect all players, once per week, before any player defeats a bounty creature.",
     "Hunter_Ranks_Hint": "View hunter ranks, required contracts and rank bonuses.",
-    "Hunter_Ranks_Info": "{Hunter Ranks}\n\n{~Gold}Novice - 1 contract{~}\nGold +5%. Unlocks rerolls.\n\n{~Gold}Skilled - 4 contracts{~}\nGold +10%. Tokens +1. Reroll cost -25%.\n\n{~Gold}Master - 10 contracts{~}\nGold +15%. Tokens +1. Reroll cost -50%.\nReward value +5 for token calculation.\n\n{~Gold}Legendary - 20 contracts{~}\nGold +25%. Tokens +2. Free rerolls.\nReward value +5 for token calculation.\n\nFirst successful hand-in per week only:\n1 contract completed and tokens awarded.\nListed bonuses do not stack between ranks.\nGold bonus: creature-dependent bounty only.",
+
     "Hunter_Rank_None": 				"No rank",
 			"Hunter_Rank_Novice": 			"Novice Hunter",
 			"Hunter_Rank_Skilled": 			"Skilled Hunter",

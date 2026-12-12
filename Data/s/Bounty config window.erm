@@ -180,6 +180,7 @@ ZVSE2
 
 !?FU(Bounty_Config_Confirm);
 !!SN:P^gold03.wav^;                     [Play gold sound when confirming the contract]
+!!FU(Bounty_Refresh_Gold):P;
 !!FU(bounty_SaveOptionsToIni):P;
 !!DL172:C1;
 

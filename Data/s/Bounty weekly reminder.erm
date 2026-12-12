@@ -1,0 +1,32 @@
+ZVSE2
+*Remind the local human player before ending Sunday with unclaimed bounty kills.
+
+!?FU(OnAdventureMapLeftMouseClick)&999/i^mouse_item^=(ITEM_ADVMAP_END_TURN_BTN)/i^mouse_action^=(MOUSE_LMB_RELEASED);
+!!FU(Bounty_Confirm_Week_End):P?y1;
+!!CM&y1=0:R0;
+
+*The normal E shortcut must offer the same chance to return to Janice.
+!?FU(OnKeyPressed_AdvMap)&999/i^key^=(KEY_E)/i^key_ctrl^=0/i^key_alt^=0/i^key_shift^=0;
+!!FU&x2<>0:E;                           [Respect shortcuts already consumed by another mod]
+!!SN:F^GetGameState^/?y10;
+!!FU|y10<>y11/y10<>(DLG_ADVMAP):E;      [Do not intercept typing in a dialog or chat]
+!!FU(Bounty_Confirm_Week_End):P?y1;
+!!VRx2&y1=0:S1;                        [Cancel the original E key action]
+
+!?FU(Bounty_Confirm_Week_End);
+*x1 = allow ending the turn. Remember the day separately for each player.
+!!VRx1:S1;
+!!VRy1:Sc-1%7+1;
+!!FU&y1<>7:E;                          [Only on the last day of the week]
+!!OW:C?y2;
+!!FU|y2<0/y2>7:E;
+!!OW:Iy2/?y3;
+!!FU&y3<>0:E;                          [Human players only]
+!!SN:W^Bounty_Counter_Owner_%Y2^/?y4;
+!!FU&y4<1:E;                           [Stored tokens alone do not require a reminder]
+!!SN:W^BH_ReminderDay_%Y2^/?y5;
+!!FU&y5=c:E;
+!!SN:W^BH_ReminderDay_%Y2^/c;
+!!SN:T^bounty_h.Week_End_Reminder^/?z1/^kills^/y4;
+!!IF:Q1/-1/-1/2^%Z1^;
+!!VRx1&-1:S0;                          [No / cancel: remain on the adventure map]

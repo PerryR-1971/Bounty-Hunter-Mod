@@ -1,5 +1,5 @@
 ZVSE2
-*Bounty Hunter Mod v1.2
+*Bounty Hunter Mod v1.21
 base idea and mod by Salamandre I assume? 
 Reworked for ERA 3 by Perry. Created in 2023
 
@@ -7,6 +7,9 @@ Reworked for ERA 3 by Perry. Created in 2023
 
 *On game enter define the gold reward per creature depending on settings
 !?FU(OnGameEnter);
+!!FU(Bounty_Refresh_Gold):P;
+
+!?FU(Bounty_Refresh_Gold);
 
 !!SN:W^Bounty_Reward_Setting^/?y1;
 
@@ -190,7 +193,7 @@ Reworked for ERA 3 by Perry. Created in 2023
 !?FU(OnEveryDay)&i^timerIsAi^=0/i^timerWeekDay^=1/i^timerOnce^=1; [Trigger once on Monday]
 !#VA(timerWeek:x);
 
-!!FU(Bounty_Generate_Weekly_Target):P-1; [No previous target has to be excluded]
+!!FU(Bounty_Generate_Weekly_Target):P-1/?y31; [No previous target has to be excluded]
 !!SN:W^Bounty_Reroll_Used^/0;            [Allow one global reroll during the new week]
 
 !!re y30/0/7;
@@ -205,6 +208,7 @@ Reworked for ERA 3 by Perry. Created in 2023
 *x1 = previous target to exclude, or -1 when every target is allowed.
 !?FU(Bounty_Generate_Weekly_Target);
 
+!!VRx2:S0;                              [Return success only after finding a different target]
 !!VRy80:S0;                              [No valid different target selected yet]
 !!re y81/0/19;                           [Try up to 20 times to avoid selecting the previous target]
   !!if&y80=0;
@@ -227,7 +231,7 @@ Reworked for ERA 3 by Perry. Created in 2023
     !!FU(GetUpgradedMonster):Py6/?y7;    [Check for Upgrade creature ID]
     !!FU(GetUpgradedMonster):Py7/?y8;    [Check for Upgrade creature ID]
 
-    !!SN:W^Bounty_Special_Week^/0;        [Default to the regular bounty selection]
+    !!VRy89:S0;        [Default to the regular bounty selection]
     !!SN:W^Typhon_Third_Upgrade_Mod_Active^/?y91;
     !!VRy90:S0R99;                       [Roll the 5% elite bounty chance]
 
@@ -235,13 +239,16 @@ Reworked for ERA 3 by Perry. Created in 2023
       !!FU(Bounty_Select_Elite_Creature):P?y6;
       !!VRy7:Sy6;                        [Use only the selected elite creature]
       !!VRy8:Sy6;
-      !!SN:W^Bounty_Special_Week^/1;
+      !!VRy89:S1;
     !!en;
 
     !!VRy80&y6<>x1:S1;                  [Accept only a target different from the previous one]
   !!en;
 !!en;
 
+!!FU&y80=0:E;
+!!VRx2:S1;
+!!SN:W^Bounty_Special_Week^/y89;
 !!SN:W^Bounty_creature_0^/y6;           [Set base or elite creature ID]
 !!SN:W^Bounty_creature_1^/y7;           [Set first upgrade or elite creature ID]
 !!SN:W^Bounty_creature_2^/y8;           [Set save second upgrade creature ID]
@@ -283,15 +290,7 @@ Reworked for ERA 3 by Perry. Created in 2023
   !!UN:N3/z4/y3/1;                      [get names of third creature]
 
   !!SN:W^Bounty_Reward_Value^/?y21;     [Getreward value]
-  !!SN&y21>=0:T^bounty_h.unlikely^/?z9; [get text from json]
-  !!SN&y21>=20:T^bounty_h.low^/?z9;     [get text from json]
-  !!SN&y21>=40:T^bounty_h.medium^/?z9;  [get text from json]
-  !!SN&y21>=60:T^bounty_h.likely^/?z9;  [get text from json]
-  !!SN&y21>=80:T^bounty_h.very high^/?z9;[get text from json]
-  !!SN&y21>=100:T^bounty_h.guaranteed^/?z9; [get text from json]
-
   !!SN:W^Bounty_Reward_Player_%Y10^/?y45;[Check if a reward has already been given this week]
-  !!VRy21&y45=1:-30;                    [If a reward has already been given this week, reduce the chance for further rewards by 30%]
   !!VRy21&y21<0:S0;
   !!FU(Bounty_Get_Hunter_Reward_Modifiers):Py10/y45/?y61/?y62;
   !!VRy21:+y61;
@@ -340,7 +339,15 @@ Reworked for ERA 3 by Perry. Created in 2023
 ****************************************************************************************************
 !?FU(ACM_Bounty_Hunter_Townhall);       [trigger on clicking in town screen)]
 
-!!DL213:N^Bounty.txt^;                  [load DL text]
+; ACM adds a notice-board entry without changing the standalone Bounty layout.
+!!SN:W^ACM_Notice_Board_Active^/?y98;
+!!SN:W^ACM_MM_Quests^/?y97;
+!!if&y98=1/y97=1;
+  !!DL213:N^ACMBounty.txt^;
+  !!DL213&-1:N^Bounty.txt^; [Missing optional ACM template: retain the original office.]
+!!el;
+  !!DL213:N^Bounty.txt^;
+!!en;
 !!VRz90:S^bh_dice.pcx^;
 !!DL213:A11/11/z90/1;                   [set reroll dice picture]
 !!VRz91:S^bh_stats.pcx^;
@@ -440,9 +447,14 @@ Reworked for ERA 3 by Perry. Created in 2023
 !!IF:Q1/21/y5/2^%Z1^;
 !!FU&-1:E;                              [Exit if the player declines]
 
+!!FU(Bounty_Generate_Weekly_Target):Py5/?y14;
+!!if&y14=0;
+  !!SN:T^bounty_h.Reroll_Failed^/?z1;
+  !!IF:M^%Z1^;
+  !!FU:E;
+!!en;
 !!VRy13:Sy12*-1;
 !!OW:Ry10/6/dy13;                       [Pay the rank-dependent reroll cost]
-!!FU(Bounty_Generate_Weekly_Target):Py5;
 !!SN:W^Bounty_Reroll_Used^/1;
 
 !!re y3/0/7;
@@ -485,7 +497,6 @@ Reworked for ERA 3 by Perry. Created in 2023
 !!FU(Bounty_Apply_Hunter_Gold_Bonus):Py20/y51/?y51;
 !!SN:W^Bounty_Reward_Value^/?y21;       [Getreward value]
 !!SN:W^Bounty_Reward_Player_%Y20^/?y45; [Check if a reward has already been given this week]
-!!VRy21&y45=1:-30;                      [If a reward has already been given this week, reduce the chance for further rewards by 30%]
 !!VRy21&y21<0:S0;
 !!FU(Bounty_Get_Hunter_Reward_Modifiers):Py20/y45/?y61/?y62;
 !!VRy21:+y61;
@@ -500,8 +511,6 @@ Reworked for ERA 3 by Perry. Created in 2023
 !!VRy72&y72<0:S0;
 
 !!SN:W^Bounty_Counter_Owner_%Y20^/?y2;  [bounty counter]
-!!SN&y2<>:T^bounty_h.groups^/?z3;
-!!SN&y2=1:T^bounty_h.group^/?z3;
 !!FU(Bounty_Get_Hunter_Rank):Py20/?y70;
 !!SN:W^Bounty_Completed_Contracts_Player_%Y20^/?y71;
 !!SN&y70=0:T^bounty_h.Hunter_Rank_None^/?z70;
@@ -649,15 +658,12 @@ Reworked for ERA 3 by Perry. Created in 2023
 
 
 ****************************************************************************************************
-*In combat check if you fight this week bounties, if yes activate flag and count number of creatures
-*place result in a temp variable in case of battle replay, after battle show a message to the player
-*and tell him he can return to the city and collect the reward
+*Track only initial defender slots. A replay replaces the previous result.
+!?FU(OnBeforeBattleUniversal);
+!!SN:W^BH_Committed^/0 W^Bounty_present^/0;
 
-!?FU(OnCombatRound)&v997=0/1000;        [On first Battle round]
-!!SN:W^Bounty_present^/0;               [reset flag to activate message after combat]
-!!re y10/0/7;
-  !!SN:W^Temp_Bounty_Counter_Owner_%Y10^/0; [Reset Bounties temp var]
-!!en;
+!?FU(OnCombatRound)&v997=0/1000;
+!!SN:W^Bounty_present^/0 W^BH_Losses^/0;
 !!BA:O?y10/?y20;                        [Get attacker and defender owner; neutral defender is -1]
 !!SN:W^Bounty_creature_0^/?y3;          [Get bounty IDs]
 !!SN:W^Bounty_creature_1^/?y4;
@@ -670,28 +676,52 @@ Reworked for ERA 3 by Perry. Created in 2023
 
 !!VRy21:Si^timerMonth^+y99;             [Attack and defense increase for neutral bounty stacks]
 !!re i/21/41;                           [Loop Defender Battle Stacks]
-    !!BMi:T?y2 B?y6 N?y7;               [Get Monster type and amount of monsters at the beginning of the battle]
-    !!if|y2=y3/y2=y4/y2=y5;             [if any of the monsters is bounty]
-      !!SN&y7>0/y6>0:W^Bounty_present^/99; [Set flag active]
-      !!SN&y7>0/y6>0:W^Temp_Bounty_Counter_Owner_%Y10^/dy7; [set bounty counter for owner and add creatures that can be killed]
-      !!BMi&y7>0/y6>0/y20=-1:Ady21 Ddy21; [Only neutral defenders receive the game-time attack and defense bonus]
+  !!BMi:T?y2 N?y7;
+  !!SN:W^BH_Start_%i^/0;
+  !!if|y2=y3/y2=y4/y2=y5;
+    !!if&y2>=0/y7>0;
+      !!SN:W^Bounty_present^/1 W^BH_Start_%i^/y7 W^BH_Type_%i^/y2;
+      !!BMi&y20=-1:Ady21 Ddy21;
     !!en;
+  !!en;
 !!en;
 
+*Recalculate net losses while battle stacks are available, including resurrection.
+!?FU(OnBattleActionEnd)&i^Bounty_present^=1;
+!!VRy6:S0;
+!!re i/21/41;
+  !!SN:W^BH_Start_%i^/?y1;
+  !!if&y1>0;
+    !!SN:W^BH_Type_%i^/?y2;
+    !!BMi:T?y3 N?y4;
+    !!VRy4&y4<0:S0;
+    !!if|y3=y2/y4=0;
+      !!VRy1:-y4;
+      !!VRy6&y1>0:+y1;
+    !!en;
+  !!en;
+!!en;
+!!SN:W^BH_Losses^/y6;
 
-!?FU(OnBattleReplay);                   [On Battle replay reset killed bountys]
-!!re y10/0/7;
-!!SN:W^Temp_Bounty_Counter_Owner_%Y10^/0;[Reset Bounties in Battle replay]
+!?FU(OnBattleReplay);
+!!SN:W^Bounty_present^/0 W^BH_Losses^/0;
+!!SN:W^BH_Committed^/?y1 W^BH_CreditOwner^/?y2;
+!!if&y1>0;
+  !!VRy1:*-1;
+  !!SN:W^Bounty_Counter_Owner_%Y2^/dy1 W^Bounty_Total_Kills_Player_%Y2^/dy1;
+  !!SN:W^BH_Committed^/0;
 !!en;
 
-
-!?FU(OnAfterBattleUniversal)&1000;      [at end of battle]
-!!SN:W^Bounty_present^/?y1;             [Check Flag]
-!!FU&y1<99:E;                           [exit if not activated]
-!!HE-1:O?y2;                            [get hero owner]
-!!BA:O?y2/?y77;                         [Get Battle Hero owner]
-!!FU&y2<0:E;                            [exit if hero has no owner meaning he is dead]
-!!SN:W^Temp_Bounty_Counter_Owner_%Y2^/?y6; [get temp bounty from fight and transfer to real variable]
+!?FU(OnAfterBattleUniversal)&1000;
+!!FU&i^Bounty_present^<>1:E;
+!!SN:W^Bounty_present^/0 W^BH_Losses^/?y6;
+!!FU&y6<1:E;
+!!BA:H0/?y10;
+!!FU&y10<0:E;
+!!HEy10:O?y2;
+!!FU|y2<0/y2>7:E;
+!!FU&y2<>i^battle_owner_0^:E;
+!!SN:W^BH_Committed^/y6 W^BH_CreditOwner^/y2;
 !!SN:W^Bounty_Counter_Owner_%Y2^/dy6;   [set bounty counter for owner]
 !!SN:W^Bounty_Total_Kills_Player_%Y2^/?y31;
 !!VRy31&y31<0:S0;
@@ -709,7 +739,6 @@ The gold amount of the reward depends on the settings.
 
 
 !?DL&v998=213/v999=10/v1000=13;         [reward section]
-*!DL179:N^ACM_Reward.txt^;              [Name of Dialogue text file Parse Dialogue]
 
 !!OW:C?y2;                              [Get current owner]
 !!SN:W^Bounty_Counter_Owner_%Y2^/?y1;   [bounty counter]
@@ -730,17 +759,27 @@ The gold amount of the reward depends on the settings.
 !!FU(Bounty_Get_Creature_Reward_Level):Py40/?y41;
 !!SN:W^Bounty_Reward_Creature_Level_%Y41^/?y51; [Get reward for creature]
 !!FU(Bounty_Apply_Hunter_Gold_Bonus):Py2/y51/?y51;
-!!VRy20:Sy1*y51;                        [multiply killed creature by head target to calc bounty gold amount]
 !!SN:W^Bounty_Reward_per_month^/?y60;   [Base gold reward per game month]
 !!VRy3:Si^timerMonth^;
 !!VRy3:*y60;                            [base gold per Month]
-!!VRy11:S1000+y3+y20;                   [1000 Gold base + gold per game month + bounty counter times reward]
+!!SN:W^Bounty_Reward_Player_%Y2^/?y45;
 !!SN:W^Bounty_Reward_Setting^/?y82;
 !!VRy83:S30000;                         [Modest: max 30k per game month]
 !!VRy83&y82=2:S40000;                   [Standard: max 40k per game month]
 !!VRy83&y82=3:S50000;                   [Generous: max 50k per game month]
 !!VRy80:Si^timerMonth^*y83;             [Contract-dependent maximum amount the city can pay]
-!!VRy11&y11>=y80:Sy80;                  [If calulated amount is bigger than max, set to max allowed amount]
+!!VRy11:S0;
+!!VRy11&y45=0:+1000 +y3;               [Flat and monthly bonus once per week]
+!!if&y51>0;
+  !!VRy20:Sy80:y51;                    [Bound the count before multiplication]
+  !!if&y1>y20;
+    !!VRy11:Sy80;
+  !!el;
+    !!VRy20:Sy1*y51;
+    !!VRy11:+y20;
+  !!en;
+!!en;
+!!VRy11&y11>y80:Sy80;
 !!OW:Ry2/6/dy11;                        [Give Player Gold]
 !!SN:W^Bounty_Total_Gold_Player_%Y2^/?y81;
 !!VRy81&y81<0:S0;
@@ -750,8 +789,6 @@ The gold amount of the reward depends on the settings.
 !!VRy5&y2<>-1/y4=0:S1;                  [human if has owner and that owner is human]
 
 !!SN:W^Bounty_Reward_Value^/?y21;       [Getreward value]
-!!SN:W^Bounty_Reward_Player_%Y2^/?y45;  [Check if a reward has already been given this week]
-!!VRy21&y45=1:-30;                      [If a reward has already been given this week, reduce the chance for further rewards by 30%]
 !!VRy21&y21<0:S0;
 !!FU(Bounty_Get_Hunter_Reward_Modifiers):Py2/y45/?y61/?y62;
 !!VRy21:+y61;
@@ -966,29 +1003,23 @@ The gold amount of the reward depends on the settings.
 !!if&y50=5;
   !!HEx1:A2/0/d/?y15;                   [Check for Spell Book]
   !!FU&y15=0:E;                         [Exit if no Spell Book]
-  !!FU(ACM_GenerateRandomSpell):P1/4/x1/?y-99; [Function to generate a random level 1-4 spell which skips banned spells]
-  !!if&y-99>=0/y-99<=69;                [Valid Spell]
-    !!HEx1:S7/?y14;                     [7 Wisdom]
-    !!SSy-99:L?y5;                      [Spell Level]
-    !!FU&y5=5/y14<3:E;                  [Exit if Wisdom level not high enough]
-    !!FU&y5=4/y14<2:E;
-    !!FU&y5=3/y14<1:E;
-    !!SN:T^bounty_h.reward_message5^/?z2 Iz2/?z2;
-    !!IF&1000/999:Q2/9/y-99/1/z2;
-    !!HEx1:My-99/1;                     [Give Spell]
-    !!VRx4:S1;
-  !!en;
+  !!FU(Bounty_Select_Spell):Px1/?y16;
+  !!FU&y16<0:E;
+  !!SN:T^bounty_h.reward_message5^/?z2 Iz2/?z2;
+  !!IF&1000/999:Q2/9/y16/1/z2;
+  !!HEx1:My16/1;
+  !!VRx4:S1;
 !!en;
 
 **Stats Reward
 !!if&y50=6;                             [Only available when Advanced Classes Mod is active]
   !!VRy31:S1R5;                         [currently there are 6 special rewards]
-  !!VRz5&y31=1:S^2 Magic Strength^;
-  !!VRz5&y31=2:S^2% Spell Damage^;
-  !!VRz5&y31=3:S^1% Spell Crit Chance^;
-  !!VRz5&y31=4:S^2% Spell Crit Damage^;
-  !!VRz5&y31=5:S^1% Physical Crit Chance^;
-  !!VRz5&y31=6:S^2% Physical Crit Damage^;
+  !!SN&y31=1:T^bounty_h.Bonus_1^/?z5;
+  !!SN&y31=2:T^bounty_h.Bonus_2^/?z5;
+  !!SN&y31=3:T^bounty_h.Bonus_3^/?z5;
+  !!SN&y31=4:T^bounty_h.Bonus_4^/?z5;
+  !!SN&y31=5:T^bounty_h.Bonus_5^/?z5;
+  !!SN&y31=6:T^bounty_h.Bonus_6^/?z5;
   !!SN&y31=1:W^ACM_Reward_Magic_Strength_%X1^/d2; [Add Bonus stat to hero]
   !!SN&y31=2:W^ACM_Reward_Spell_Damage_%X1^/d2; [...]
   !!SN&y31=3:W^ACM_Reward_Spell_Crit_Chance_%X1^/d1; [...]
@@ -1027,14 +1058,14 @@ The gold amount of the reward depends on the settings.
 **Commander Training Reward
 !!if&y50=10;
   !!VRy31:S0R7;
-  !!VRz5&y31=0:S^Attack^;
-  !!VRz5&y31=1:S^Defense^;
-  !!VRz5&y31=2:S^Damage^;
-  !!VRz5&y31=3:S^Health^;
-  !!VRz5&y31=4:S^Speed^;
-  !!VRz5&y31=5:S^Spell Power^;
-  !!VRz5&y31=6:S^Passive Power^;
-  !!VRz5&y31=7:S^Aura Power^;
+  !!SN&y31=0:T^bounty_h.Bonus_7^/?z5;
+  !!SN&y31=1:T^bounty_h.Bonus_8^/?z5;
+  !!SN&y31=2:T^bounty_h.Bonus_9^/?z5;
+  !!SN&y31=3:T^bounty_h.Bonus_10^/?z5;
+  !!SN&y31=4:T^bounty_h.Bonus_11^/?z5;
+  !!SN&y31=5:T^bounty_h.Bonus_12^/?z5;
+  !!SN&y31=6:T^bounty_h.Bonus_13^/?z5;
+  !!SN&y31=7:T^bounty_h.Bonus_14^/?z5;
   !!SN&y31=0:W^Arena_Reward_%X1_Com_Attack^/d5;
   !!SN&y31=1:W^Arena_Reward_%X1_Com_Defense^/d5;
   !!SN&y31=2:W^Arena_Reward_%X1_Com_Damage^/d5;
@@ -1051,10 +1082,10 @@ The gold amount of the reward depends on the settings.
 **Elemental Mastery Reward
 !!if&y50=11;
   !!VRy31:S0R3;
-  !!VRz5&y31=0:S^Air^;
-  !!VRz5&y31=1:S^Fire^;
-  !!VRz5&y31=2:S^Water^;
-  !!VRz5&y31=3:S^Earth^;
+  !!SN&y31=0:T^bounty_h.Bonus_15^/?z5;
+  !!SN&y31=1:T^bounty_h.Bonus_16^/?z5;
+  !!SN&y31=2:T^bounty_h.Bonus_17^/?z5;
+  !!SN&y31=3:T^bounty_h.Bonus_18^/?z5;
   !!SN&y31=0:W^Arena_Reward_%X1_Magic_Str_Air^/d2;
   !!SN&y31=1:W^Arena_Reward_%X1_Magic_Str_Fire^/d2;
   !!SN&y31=2:W^Arena_Reward_%X1_Magic_Str_Water^/d2;
@@ -1120,3 +1151,24 @@ The gold amount of the reward depends on the settings.
 
 !?DL&v998=214/v999=30722/v1000=13;
 !!DL214:C1;
+
+
+*Uniform selection among unknown, enabled adventure and combat spells of levels 1-4.
+!?FU(Bounty_Select_Spell);
+!!VRx2:S-1;
+!!HEx1:S7/?y1;
+!!VRy1:+2;
+!!VRy1&y1>4:S4;
+!!FU(NewIntArray):P?y10;
+!!re i/0/69;
+  !!SSi:L?y2;
+  !!if&y2>=1/y2<=y1;
+    !!UN:J0/i/?y3;
+    !!HEx1:M=i/1;
+    !!FU(Array_Push)&-1/y3=0:Py10/i;
+  !!en;
+!!en;
+!!SN:My10/?y4;
+!!FU&y4<1:E;
+!!VRy5:R0/1/y4 -1;
+!!SN:My10/y5/?x2;

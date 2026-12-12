@@ -1,4 +1,4 @@
-## Bounty Hunter Mod 1.2
+## Bounty Hunter Mod 1.21
 
 Original mod by Salamandre.
 Reworked and adapted for ERA 3 by PerryR.
@@ -14,9 +14,10 @@ HOW IT WORKS
 - The first town visit of the week shows the current bounty and its reward potential.
 - Hunt the target anywhere on the adventure map.
 - Open the Bounty Hunter window from the GEM town button or by right-clicking the Town Hall to hand in your bounty.
-- Gold is paid for every valid kill. The final payout also grows with game time.
+- Gold is paid for every valid kill. Only the first hand-in of the week includes the flat and month-based gold bonus.
 - The first successful hand-in by each player each week can award persistent bounty tokens. Later hand-ins during the same week still pay gold but do not award more tokens.
 - Use the dedicated icons in Janice's office to view statistics, hand in kills, exchange tokens, or reroll the shared weekly target.
+- Before ending the last day of the week, Janice reminds you once per week of unclaimed bounty kills. Choose No to stay on the map and collect your payment, or Yes to end the week anyway.
 
 ----------------------------------------------------------------------------------------------------------------------
 EARLY-GAME SCALING
@@ -118,6 +119,11 @@ COMPATIBILITY
 ----------------------------------------------------------------------------------------------------------------------
 LATEST CHANGELOG
 ----------------------------------------------------------------------------------------------------------------------
+
+2026-12-12 Update (1.21) by PerryR
+- Fixed bounty kill counting, repeated base payments and rerolls.
+- Spell rewards now work without Advanced Classes Mod. Contract changes apply immediately.
+- Added Janice's portrait reminder before ending the week with an unclaimed bounty.
 
 2026-09-17 Release (1.2) by PerryR
 - Added hunter ranks with gold and token bonuses, a rank overview, and promotion details.

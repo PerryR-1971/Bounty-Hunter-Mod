@@ -1,0 +1,23 @@
+
+
+	#	172	-1	-1	544	464	17	-1		80
+	Pcx	100	0	0	544	464	box64x32.pcx	2048	
+	Text	1	72	8	400	24	Bounty Hunter Contracts	BigFont.fnt	7	0	1	8	
+	Pcx	40	265	50	256	81	box64x32.pcx	2048	
+	Pcx	41	265	141	256	83	box64x32.pcx	2048	
+	Pcx	42	265	238	256	85	box64x32.pcx	2048	
+	Text	20	274	65	145	24	Modest Contract	MedFont.fnt	7	0	1	8	
+	Text	21	274	157	145	24	Standard Contract	MedFont.fnt	7	0	1	8	
+	Text	22	274	254	145	24	Generous Contract	MedFont.fnt	7	0	1	8	
+	Text	23	274	91	145	20	50% gold	SmalFont.fnt	7	0	1	8	
+	Text	24	274	183	145	20	100% gold	SmalFont.fnt	7	0	1	8	
+	Text	25	272	280	145	20	200% gold	SmalFont.fnt	7	0	1	8	
+	Text	30	20	353	504	38	Choose the payment for each defeated bounty creature.	SmalFont.fnt	7	0	1	8	
+	Pcx	30722	84	414	173	37	box64x32.pcx	2048	
+	Pcx	30721	286	414	173	37	box64x32.pcx	2048	
+	Text	70	84	432	173	20	Confirm	MedFont.fnt	7	0	1	8	
+	Text	71	286	432	173	20	Exit	MedFont.fnt	7	0	1	8	
+hint area	Text hint	80	20	389	504	16		SmalFont.fnt	7	0	1	8	
+	#
+
+

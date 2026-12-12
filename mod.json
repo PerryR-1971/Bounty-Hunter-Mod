@@ -18,8 +18,8 @@
   "icon": {
     "file": "09.ico"
   },
-  "mod_version": "1.2",
-  "version": "1.2",
+  "mod_version": "1.21",
+  "version": "1.21",
   "category": "gameplay",
   "compatibility": {
     "requires": [
