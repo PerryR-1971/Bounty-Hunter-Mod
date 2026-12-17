@@ -25,8 +25,9 @@ ZVSE2
 !!SN:W^Bounty_Counter_Owner_%Y2^/?y4;
 !!FU&y4<1:E;                           [Stored tokens alone do not require a reminder]
 !!SN:W^BH_ReminderDay_%Y2^/?y5;
-!!FU&y5=c:E;
-!!SN:W^BH_ReminderDay_%Y2^/c;
+!!VRy6:Sc;
+!!FU&y5=y6:E;
+!!SN:W^BH_ReminderDay_%Y2^/y6;
 !!SN:T^bounty_h.Week_End_Reminder^/?z1/^kills^/y4;
 !!IF:Q1/-1/-1/2^%Z1^;
 !!VRx1&-1:S0;                          [No / cancel: remain on the adventure map]
